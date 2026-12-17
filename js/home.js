@@ -6,7 +6,7 @@ const $ = (s, el = document) => el.querySelector(s);
 /* The wheel: seven days as rings (today outside), 24 hours as spokes, PM2.5 as petal size and colour. */
 const svg = $('.wheel__svg');
 const R0 = 118, STEP = 34, CENTRE = 400, FULL = 60; // 60 µg/m³ is India's 24-hour PM2.5 limit
-const COLOURS = ['#2b6a53', '#a8638a', '#ea86b8', '#ffa9d0', '#ffd9ea'];
+const COLOURS = ['#3a63a3', '#6a9be0', '#bcd3f2', '#ffe08a', '#ffb81c'];
 const IST = 19800;
 const day = (ts) => Math.floor((ts + IST) / 86400);
 const hour = (ts) => Math.floor(((ts + IST) % 86400) / 3600);

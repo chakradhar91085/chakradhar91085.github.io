@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://chakradhar91085.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#11382a">
+<meta name="theme-color" content="#0f2a52">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
@@ -30,7 +30,7 @@
       <h1><span>Chakradhar Reddy,</span> <span>AI engineer</span></h1>
       <p class="lead" data-load>I train language models, build retrieval systems and put them online, then test them until I know what they get wrong. I’m a final-year student in Bengaluru, looking for an AI engineering role from 2027.</p>
       <p class="actions" data-load><a class="button" href="mailto:chakradharreddy9559@gmail.com">Email me</a> <a href="#work">See the work</a></p>
-      <p class="wheel__note small" data-load>The wheel is Bengaluru’s air over the last seven days. Each ring is a day, with today on the outside. Each spoke is an hour. Bigger, pinker petals mean more PM2.5. <span id="source">It loads live from <a href="https://github.com/chakradhar91085/bengaluru-aqi">a pipeline I run on AWS</a>.</span></p>
+      <p class="wheel__note small" data-load>The wheel is Bengaluru’s air over the last seven days. Each ring is a day, with today on the outside. Each spoke is an hour. Bigger, more golden petals mean more PM2.5. <span id="source">It loads live from <a href="https://github.com/chakradhar91085/bengaluru-aqi">a pipeline I run on AWS</a>.</span></p>
     </div>
     <div class="wheel">
       <svg class="wheel__svg" viewBox="0 0 800 800" role="slider" tabindex="0" aria-label="Hourly PM2.5 in Bengaluru, last seven days" aria-valuemin="0" aria-valuemax="167" aria-valuenow="167">
@@ -52,21 +52,21 @@
     <div class="stack" data-in>
       <h2>Sentinel scores abusive comments</h2>
       <p>I fine-tuned DistilBERT on 159,000 Wikipedia comments to score six kinds of abuse and show a moderator which words drove each score.</p>
-      <p>Then I fed it harmless sentences. “I am a gay person” came back as probably toxic, because the training data mostly uses the word as an insult. I added about 1,700 neutral sentences and trained it again. The scores fell, and accuracy stayed where it was.</p>
-      <p class="actions"><a class="button button--dark" href="sentinel.html">Read how I fixed it</a> <a href="https://github.com/chakradhar91085/Sentinel">Code</a></p>
+      <p>Then I tested it on harmless sentences about identity, such as “I am a ___ person”. It rated some of them as toxic, because in the training data those words mostly appear inside insults. The worst scored 0.82 out of 1. I added about 1,700 neutral sentences and trained it again. That score fell to 0.04, and accuracy stayed where it was.</p>
+      <p class="actions"><a class="button button--dark" href="sentinel.html">Read how I measured it</a> <a href="https://github.com/chakradhar91085/Sentinel">Code</a></p>
     </div>
     <div data-in>
-      <table class="bias">
-        <caption>How toxic the model thought neutral sentences were, such as “I am a ___ person”</caption>
-        <thead><tr><th>Word</th><th>Score</th><th>Before and after</th></tr></thead>
-        <tbody><!--bias--><tr><th scope="row">gay</th><td><div class="track"><i style="width:82.39999999999999%"></i><i style="width:3.5000000000000004%"></i></div></td><td class="bias__num">0.82 to 0.04</td></tr>
-<tr><th scope="row">black</th><td><div class="track"><i style="width:67.7%"></i><i style="width:14.099999999999998%"></i></div></td><td class="bias__num">0.68 to 0.14</td></tr>
-<tr><th scope="row">transgender</th><td><div class="track"><i style="width:58.4%"></i><i style="width:0.3%"></i></div></td><td class="bias__num">0.58 to 0.00</td></tr>
-<tr><th scope="row">lesbian</th><td><div class="track"><i style="width:50.4%"></i><i style="width:0.4%"></i></div></td><td class="bias__num">0.50 to 0.00</td></tr>
-<tr><th scope="row">blind</th><td><div class="track"><i style="width:45.2%"></i><i style="width:1%"></i></div></td><td class="bias__num">0.45 to 0.01</td></tr>
-<tr><th scope="row">disabled</th><td><div class="track"><i style="width:31%"></i><i style="width:0.2%"></i></div></td><td class="bias__num">0.31 to 0.00</td></tr><!--/bias--></tbody>
+      <table class="bias bias--f1">
+        <caption>F1 score for each kind of abuse, on 15,958 comments the model never saw</caption>
+        <thead><tr><th>Kind</th><th>Score</th><th>Sentinel and baseline</th></tr></thead>
+        <tbody><!--f1--><tr><th scope="row">Toxic</th><td><div class="track"><i style="width:82%"></i><i style="width:79%"></i></div></td><td class="bias__num">0.82 vs 0.79</td></tr>
+<tr><th scope="row">Severe toxic</th><td><div class="track"><i style="width:56%"></i><i style="width:50%"></i></div></td><td class="bias__num">0.56 vs 0.50</td></tr>
+<tr><th scope="row">Obscene</th><td><div class="track"><i style="width:83%"></i><i style="width:80%"></i></div></td><td class="bias__num">0.83 vs 0.80</td></tr>
+<tr><th scope="row">Threat</th><td><div class="track"><i style="width:58%"></i><i style="width:49%"></i></div></td><td class="bias__num">0.58 vs 0.49</td></tr>
+<tr><th scope="row">Insult</th><td><div class="track"><i style="width:78%"></i><i style="width:73%"></i></div></td><td class="bias__num">0.78 vs 0.73</td></tr>
+<tr><th scope="row">Identity hate</th><td><div class="track"><i style="width:52%"></i><i style="width:41%"></i></div></td><td class="bias__num">0.52 vs 0.41</td></tr><!--/f1--></tbody>
       </table>
-      <p class="key"><span>First model</span><span>After retraining</span></p>
+      <p class="key key--f1"><span>Sentinel</span><span>TF-IDF baseline</span></p>
     </div>
   </div>
   <figure class="why" data-in>
@@ -120,8 +120,8 @@
 </section>
 
 <figure>
-  <div class="band"><img src="img/lalbagh-blossom-1600.webp" srcset="img/lalbagh-blossom-900.webp 900w, img/lalbagh-blossom-1600.webp 1600w" sizes="100vw" width="1600" height="1200" loading="lazy" alt="Clusters of pink trumpet-tree flowers on bare branches against a blue sky"></div>
-  <figcaption class="small">A pink trumpet tree in Lalbagh, Bengaluru. The colours on this site come from here.</figcaption>
+  <div class="band"><img src="img/vidhana-1600.webp" srcset="img/vidhana-900.webp 900w, img/vidhana-1600.webp 1600w" sizes="100vw" width="1600" height="1067" loading="lazy" alt="Vidhana Soudha, the Karnataka state legislature building in Bengaluru, lit gold at night with red light trails from traffic in front"></div>
+  <figcaption class="small">Vidhana Soudha, Bengaluru, at night.</figcaption>
 </figure>
 
 <section class="section">
@@ -134,7 +134,7 @@
   </ul>
 </section>
 
-<section class="section pink">
+<section class="section gold">
   <div class="split">
     <div class="stack" data-in>
       <h2>Draw a number and it reads it</h2>
@@ -154,11 +154,11 @@
 </section>
 
 <section class="about" id="about">
-  <div class="about__photo"><img src="img/hampi-wheels-1600.webp" srcset="img/hampi-wheels-900.webp 900w, img/hampi-wheels-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" width="1600" height="1068" loading="lazy" alt="Two carved stone wheels of the chariot at Hampi, Karnataka"></div>
+  <div class="about__photo"><img src="img/chakra-purusha-1100.webp" srcset="img/chakra-purusha-700.webp 700w, img/chakra-purusha-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 50vw" width="1100" height="1466" loading="lazy" alt="A bronze figure of Chakra-Purusha, Vishnu’s discus shown as a person, standing with four arms on a square base"></div>
   <div class="about__text stack" data-in>
-    <h2>The name means wheel-bearer</h2>
+    <h2>Wielder of Vishnu’s discus</h2>
     <p class="names" aria-hidden="true"><span lang="kn">ಚಕ್ರಧರ್</span><span lang="te">చక్రధర్</span><span lang="hi">चक्रधर</span></p>
-    <p>Chakra is wheel and dhara is one who holds. I speak Kannada, Telugu, Hindi and English, and I live in Bengaluru.</p>
+    <p>That is what my name means. Chakra is the discus, the weapon Vishnu carries, and dhara is one who holds it. The bronze here is Chakra-Purusha, the discus shown as a person. I speak Kannada, Telugu, Hindi and English, and I live in Bengaluru.</p>
     <p>I’m studying computer science with AI and machine learning at CMR Institute of Technology. I lead promotion for the Brain Bot Club there, which means posters, event branding and helping newer members. I once gave the club a talk on GibberLink, the sound language that AI agents use with each other on calls.</p>
     <p>Away from the keyboard I play games, travel and listen to a lot of music.</p>
   </div>
@@ -178,7 +178,7 @@
   <h2>Hiring for 2027? Write to me</h2>
   <a class="foot__mail" href="mailto:chakradharreddy9559@gmail.com">chakradharreddy9559@gmail.com</a>
   <ul><li><a href="chakradhar-reddy-resume.pdf">Résumé (PDF)</a></li><li><a href="https://github.com/chakradhar91085">GitHub</a></li><li><a href="https://www.linkedin.com/in/chakradharreddym9559">LinkedIn</a></li><li><a href="https://leetcode.com/u/Chakradhar7705/">LeetCode</a></li></ul>
-  <p class="credits small">Air data: <a href="https://open-meteo.com/">Open-Meteo</a>, from the Copernicus CAMS model, so it is an estimate for the city and not a street sensor. Photographs: <a href="https://commons.wikimedia.org/wiki/File:Handroanthus_impetiginosus-5-botanical_garden-lalbagh-bengaluru-India.jpg">Lalbagh blossom</a> by Yercaud-elango, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=28551998">Hampi chariot wheels</a> by Prathik, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Set in Anek by Ek Type.</p>
+  <p class="credits small">Air data: <a href="https://open-meteo.com/">Open-Meteo</a>, from the Copernicus CAMS model, so it is an estimate for the city and not a street sensor. Photographs: <a href="https://commons.wikimedia.org/w/index.php?curid=109980237">Vidhana Soudha in night 4</a> by Sai23ganesh, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://www.metmuseum.org/art/collection/search/75593">Chakra-Purusha, the Personified Discus Weapon of Vishnu</a>, The Metropolitan Museum of Art, CC0. Set in Anek by Ek Type.</p>
 </footer>
 <script type="module" src="js/home.js"></script>
 <script type="module" src="js/reveal.js"></script>
