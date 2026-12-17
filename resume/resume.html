@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chakradhar Reddy M, résumé</title>
+<style>
+@font-face{font-family:Anek;src:url(../fonts/anek-latin.woff2);font-weight:100 800;font-stretch:75% 125%}
+@page{size:A4;margin:13mm 15mm}
+*{box-sizing:border-box;margin:0;padding:0}body{font:400 9.6pt/1.4 Anek,sans-serif;color:#12241c}
+a{color:inherit}h1{font-size:24pt;line-height:1;font-weight:640;letter-spacing:-.02em}
+.top p{margin-top:4pt}h2{font-size:12.5pt;line-height:1;font-weight:640;margin:13pt 0 5pt;color:#11382a}
+h3{font-size:10.2pt;font-weight:620;margin-top:6pt}h3 span{font-weight:400}ul{padding-left:11pt}li{margin-top:1.2pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18pt}.two ul{list-style:none;padding:0}dl{display:grid;grid-template-columns:92pt 1fr;gap:1.5pt 6pt}dt{font-weight:620}
+</style></head><body>
+<div class="top"><h1>Chakradhar Reddy M</h1>
+<p>AI engineer, graduating 2027. Bengaluru, India.</p>
+<p><a href="mailto:chakradharreddy9559@gmail.com">chakradharreddy9559@gmail.com</a> &nbsp; <a href="https://github.com/chakradhar91085">github.com/chakradhar91085</a> &nbsp; <a href="https://www.linkedin.com/in/chakradharreddym9559">linkedin.com/in/chakradharreddym9559</a></p></div>
+<h2>Projects</h2>
+<h3>Sentinel, comment moderation <span>Python, PyTorch, Transformers, FastAPI, FAISS. <a href="https://github.com/chakradhar91085/Sentinel">Code</a></span></h3>
+<ul><li>Fine-tuned DistilBERT to score six kinds of abuse: 0.68 macro F1 and 0.99 macro AUC on 15,958 unseen comments, against 0.62 F1 for a TF-IDF and logistic regression baseline.</li>
+<li>Measured bias against identity words and reduced it with about 1,700 counterfactual sentences. The average “toxic” score on neutral sentences with the word “gay” fell from 0.82 to 0.04, with no loss in F1.</li>
+<li>Built the explanation view (word removal), similar-case search, review queue and an API that scores a short comment in about 23 ms on CPU. 81 hard cases run as regression tests, with 22 known failures listed.</li></ul>
+<h3>AegisGraph, security for Graph-RAG <span>Python, FastAPI, Neo4j, PostgreSQL, React, Ollama. Major project, team. <a href="https://github.com/chakradhar91085/AegisGraph-Major-Project">Code</a></span></h3>
+<ul><li>Built a layer that scores each user’s questions on five behavioural signals over the Enron email graph, then answers, masks or blocks as risk rises.</li>
+<li>Rule gate caught 31 of 51 held-out attacks with no false alarms on 80 harmless questions.</li>
+<li>Limited what a tricked model can do: query checks in code, a read-only database role, a timeout, an audit log and admin alerts.</li></ul>
+<h3>Outbox, email campaign scheduler <span>TypeScript, React, Express, BullMQ, Redis, PostgreSQL. <a href="https://outbox-scheduler-web.onrender.com">Live</a>, <a href="https://github.com/chakradhar91085/outbox-email-scheduler">code</a></span></h3>
+<ul><li>Each email is a delayed job, so schedules survive restarts without cron. A Redis Lua script enforces hourly limits per sender and moves extra mail to the next hour. Failed sends retry with backoff.</li></ul>
+<h3>Bengaluru air tracker <span>AWS Lambda, EventBridge, DynamoDB, API Gateway, SAM. <a href="https://hxzcgfvh97.execute-api.ap-southeast-2.amazonaws.com/">Live</a>, <a href="https://github.com/chakradhar91085/bengaluru-aqi">code</a></span></h3>
+<ul><li>Serverless pipeline that stores air-quality readings every hour and serves a dashboard and API. Deployed with GitHub Actions.</li></ul>
+<h3>Other work</h3>
+<ul><li><a href="https://github.com/chakradhar91085/bangalore-traffic-surrogate">Traffic on 16 Bengaluru roads</a>: compared a graph neural network with simpler models; logistic regression won, 0.92 macro F1 to 0.90.</li>
+<li><a href="https://github.com/chakradhar91085/optimus-local-ai">Optimus</a>: desktop assistant on a local model that asks for approval before any file write.</li>
+<li><a href="https://github.com/chakradhar91085/digit-recognition-deep-learning">Digit reader</a>: 34,826-parameter CNN, 98.6% on the MNIST test set, also ported to plain JavaScript.</li></ul>
+<h2>Skills</h2>
+<dl><dt>AI and ML</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, LLMs, RAG, embeddings, FAISS, LangChain, MCP, Ollama</dd>
+<dt>Languages</dt><dd>Python, Java, TypeScript and JavaScript, SQL</dd>
+<dt>Backend and data</dt><dd>FastAPI, Express, Neo4j, PostgreSQL, MySQL, Redis, BullMQ, NumPy, Pandas</dd>
+<dt>Tools</dt><dd>Docker, Git, AWS (Lambda, DynamoDB), GitHub Actions, Kubernetes (basics)</dd></dl>
+<div class="two"><div><h2>Education</h2>
+<p><b>B.E. Computer Science (AI and ML)</b>, CMR Institute of Technology, 2027. CGPA 8.88</p>
+<p><b>Class 12</b>, St. Francis Composite PU College, 2023. 87%</p>
+<p><b>Class 10</b>, Cambridge Public School, 2021. 88.6%</p></div>
+<div><h2>Awards and roles</h2><ul><li>First place, Membrain AI Hackathon, 2026</li><li>Mini-project winner, semesters 1, 2 and 3</li><li>Top 50, Smart India Hackathon 2025, college round</li><li>Promotion team leader, Brain Bot Club, 2025 to 2026</li></ul></div></div>
+<h2>Certifications</h2><p>NPTEL Cloud Computing (Silver Elite, 2026), AWS Cloud Technical Essentials, Google Prompting Essentials, The Complete Python Developer</p>
+</body></html>

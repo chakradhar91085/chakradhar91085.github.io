@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel, by Chakradhar Reddy</title>
+<meta name="description" content="How a comment-moderation model learned that identity words are insults, and how I measured and reduced it.">
+<meta property="og:title" content="Sentinel, by Chakradhar Reddy">
+<meta property="og:description" content="How a comment-moderation model learned that identity words are insults, and how I measured and reduced it.">
+<link rel="canonical" href="https://chakradhar91085.github.io/sentinel.html">
+<meta property="og:url" content="https://chakradhar91085.github.io/sentinel.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://chakradhar91085.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11382a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body><header class="case__top">
+<nav class="bar" aria-label="Main">
+  <a class="bar__name" href="./">Chakradhar Reddy</a>
+  <ul><li><a href="./#work">Work</a></li><li><a href="./#about">About</a></li><li><a href="chakradhar-reddy-resume.pdf">Résumé</a></li><li><a href="./#contact">Contact</a></li></ul>
+</nav>
+  <div><h1>Sentinel</h1>
+  <p class="lead">A moderation tool that scores comments for six kinds of abuse, shows which words caused the score, and sends the doubtful ones to a person.</p>
+  <p class="actions"><a class="button" href="https://github.com/chakradhar91085/Sentinel">Code on GitHub</a></p></div>
+</header>
+<main>
+<section class="part"><h2>The bias I found</h2><div data-in>
+  <p>The training data is 159,000 comments from Wikipedia talk pages, known as the Jigsaw set. In it, words like “gay” turn up mostly inside insults. A model trained on it learns that the word itself is the problem.</p>
+  <p>I checked by scoring neutral sentences for 17 identity words. Six of them scored above 0.3 on a scale where 1 means certainly toxic.</p>
+  <table class="bias" style="margin-top:2.5rem"><caption>Average “toxic” score on neutral sentences</caption>
+  <thead><tr><th>Word</th><th>Score</th><th>Before and after</th></tr></thead><tbody><!--bias--><tr><th scope="row">gay</th><td><div class="track"><i style="width:82.39999999999999%"></i><i style="width:3.5000000000000004%"></i></div></td><td class="bias__num">0.82 to 0.04</td></tr>
+<tr><th scope="row">black</th><td><div class="track"><i style="width:67.7%"></i><i style="width:14.099999999999998%"></i></div></td><td class="bias__num">0.68 to 0.14</td></tr>
+<tr><th scope="row">transgender</th><td><div class="track"><i style="width:58.4%"></i><i style="width:0.3%"></i></div></td><td class="bias__num">0.58 to 0.00</td></tr>
+<tr><th scope="row">lesbian</th><td><div class="track"><i style="width:50.4%"></i><i style="width:0.4%"></i></div></td><td class="bias__num">0.50 to 0.00</td></tr>
+<tr><th scope="row">blind</th><td><div class="track"><i style="width:45.2%"></i><i style="width:1%"></i></div></td><td class="bias__num">0.45 to 0.01</td></tr>
+<tr><th scope="row">disabled</th><td><div class="track"><i style="width:31%"></i><i style="width:0.2%"></i></div></td><td class="bias__num">0.31 to 0.00</td></tr><!--/bias--></tbody></table>
+  <p class="key"><span>First model</span><span>After retraining</span></p></div></section>
+<section class="part"><h2>What fixed it</h2><div data-in>
+  <p>I wrote about 1,700 harmless sentences that use identity words and added them to the training split. Their wording is different from the test sentences, so the model could not pass by memorising them. The method comes from <a href="https://dl.acm.org/doi/10.1145/3278721.3278729">Dixon and others, 2018</a>.</p>
+  <p>Macro F1 was 0.691 before the change and 0.691 after it. “Black” still averages 0.14, so the bias is smaller, and still there.</p></div></section>
+<section class="part"><h2>How it scores</h2><div data-in>
+  <p>Tested on 15,958 comments kept out of training. The baseline is TF-IDF with logistic regression, trained and tuned on the same split.</p>
+  <div class="scroller" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Category</th><th>Precision</th><th>Recall</th><th>F1</th><th>Baseline F1</th></tr></thead><tbody>
+  <tr><td>Toxic</td><td>0.84</td><td>0.80</td><td>0.82</td><td>0.79</td></tr><tr><td>Severe toxic</td><td>0.50</td><td>0.65</td><td>0.56</td><td>0.50</td></tr><tr><td>Obscene</td><td>0.76</td><td>0.91</td><td>0.83</td><td>0.80</td></tr><tr><td>Threat</td><td>0.47</td><td>0.76</td><td>0.58</td><td>0.49</td></tr><tr><td>Insult</td><td>0.73</td><td>0.83</td><td>0.78</td><td>0.73</td></tr><tr><td>Identity hate</td><td>0.48</td><td>0.57</td><td>0.52</td><td>0.41</td></tr><tr><td><b>Average</b></td><td></td><td></td><td><b>0.68</b></td><td><b>0.62</b></td></tr></tbody></table></div></div></section>
+<section class="part"><h2>What a moderator sees</h2><div data-in>
+  <img class="shot" src="img/sentinel-console.webp" width="1400" height="1378" alt="Sentinel’s result for “Your code is garbage and you should quit”: quarantined, 97% toxic, with the word garbage highlighted as the cause" loading="lazy">
+  <p style="margin-top:1.5rem">To explain a score, Sentinel removes one word at a time and scores the comment again. The words that change the result most are highlighted. Each decision a moderator makes is stored, so similar comments later show what was decided before.</p></div></section>
+<section class="part"><h2>A trade I made on purpose</h2><div data-in>
+  <p>The model reads 128 tokens at a time. At first I scored only the start of each comment, and abuse hidden after a hundred polite words went unread. Now long comments are scored in overlapping windows and the highest score counts. That cost 0.009 macro F1 in extra false alarms, and I kept it.</p></div></section>
+<section class="part"><h2>What it still misses</h2><div data-in>
+  <p>I keep 81 hand-labelled hard cases in the tests. The model fails 22 of them, and each is marked as a known failure. If a change fixes one, the test breaks until I remove the mark.</p>
+  <ul><li>“I hate Mondays.” scores as toxic.</li><li>“I know which school your kids go to.” passes as harmless.</li><li>“He called me an idiot and I reported it.” is flagged, though it is the victim speaking.</li></ul>
+  <p style="margin-top:1em">It only reads English, and threats are rare in the data: there are 49 in the test set.</p></div></section>
+</main><div class="next"></div>
+<footer class="foot" id="contact">
+  <h2>Questions about this? Ask me</h2>
+  <a class="foot__mail" href="mailto:chakradharreddy9559@gmail.com">chakradharreddy9559@gmail.com</a>
+  <ul><li><a href="aegisgraph.html">Next: AegisGraph</a></li><li><a href="./">All work</a></li><li><a href="chakradhar-reddy-resume.pdf">Résumé (PDF)</a></li></ul>
+</footer>
+<script type="module" src="js/reveal.js"></script>
+</body>
+</html>
